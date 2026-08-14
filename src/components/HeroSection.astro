@@ -1,0 +1,202 @@
+---
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+  stats: Stat[];
+}
+
+const { eyebrow, title, lead, primaryCta, secondaryCta, stats } = Astro.props;
+---
+
+<section class="hero section" id="top">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <div class="actions">
+        <a class="button" href={primaryCta.href}>{primaryCta.label}</a>
+        <a class="button secondary" href={secondaryCta.href}>{secondaryCta.label}</a>
+      </div>
+    </div>
+
+    <div class="hero-panel" aria-label="Landing page sablon előnézet">
+      <div class="browser-bar">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="preview">
+        <div class="preview-copy">
+          <span>Foglalható sablon</span>
+          <strong>Prémium ajánlat oldal</strong>
+          <p>Hero, ajánlat, bizonyíték, kapcsolat.</p>
+        </div>
+        <div class="preview-metrics">
+          {stats.map((stat) => (
+            <div>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: 82px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.86fr);
+    align-items: center;
+    gap: 56px;
+  }
+
+  h1 {
+    max-width: 760px;
+    margin: 0;
+    font-size: clamp(3rem, 7vw, 6.7rem);
+    line-height: 0.92;
+  }
+
+  .lead {
+    max-width: 610px;
+    margin: 24px 0 0;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 2vw, 1.28rem);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+  }
+
+  .hero-panel {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .browser-bar {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+    padding: 14px;
+    background: #fbfaf7;
+  }
+
+  .browser-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--line);
+  }
+
+  .preview {
+    min-height: 430px;
+    padding: 26px;
+    background:
+      linear-gradient(135deg, rgba(31, 111, 100, 0.1), transparent 42%),
+      linear-gradient(315deg, rgba(227, 179, 65, 0.22), transparent 48%),
+      var(--surface);
+  }
+
+  .preview-copy {
+    display: grid;
+    min-height: 230px;
+    align-content: end;
+    border-radius: var(--radius);
+    padding: 22px;
+    background: var(--ink);
+    color: white;
+  }
+
+  .preview-copy span {
+    color: var(--sun);
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .preview-copy strong {
+    max-width: 330px;
+    margin-top: 12px;
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .preview-copy p {
+    margin: 10px 0 0;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .preview-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .preview-metrics div {
+    min-height: 94px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.82);
+  }
+
+  .preview-metrics strong,
+  .preview-metrics span {
+    display: block;
+  }
+
+  .preview-metrics strong {
+    font-size: 1.35rem;
+  }
+
+  .preview-metrics span {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      padding-top: 50px;
+    }
+
+    .preview {
+      min-height: auto;
+      padding: 16px;
+    }
+
+    .preview-copy {
+      min-height: 210px;
+    }
+
+    .preview-metrics {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

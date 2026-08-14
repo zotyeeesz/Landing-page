@@ -1,0 +1,76 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+
+interface Step {
+  title: string;
+  text: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  steps: Step[];
+}
+
+const { eyebrow, title, lead, steps } = Astro.props;
+---
+
+<section class="section process" id="process">
+  <div class="container">
+    <SectionHeader eyebrow={eyebrow} title={title} lead={lead} />
+    <div class="timeline">
+      {steps.map((step, index) => (
+        <article>
+          <span>{index + 1}</span>
+          <div>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    background: var(--surface-muted);
+  }
+
+  .timeline {
+    display: grid;
+    gap: 12px;
+  }
+
+  .timeline article {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 18px;
+    align-items: start;
+    border-top: 1px solid rgba(25, 23, 20, 0.16);
+    padding: 22px 0;
+  }
+
+  .timeline span {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    font-weight: 900;
+  }
+
+  .timeline h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .timeline p {
+    max-width: 720px;
+    margin: 8px 0 0;
+    color: var(--muted);
+  }
+</style>

@@ -1,17 +1,110 @@
 ---
+import LandingLayout from "../layouts/LandingLayout.astro";
+import ContactSection from "../components/ContactSection.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+import HeroSection from "../components/HeroSection.astro";
+import LandingHeader from "../components/LandingHeader.astro";
+import OfferSection from "../components/OfferSection.astro";
+import ProcessSection from "../components/ProcessSection.astro";
+import TestimonialSection from "../components/TestimonialSection.astro";
 
+const page = {
+  brand: "ClearLaunch",
+  title: "ClearLaunch | Letisztult landing page sablon",
+  description:
+    "Értékesíthető, gyors és újrafelhasználható Astro landing page sablon kisvállalkozásoknak és szolgáltatóknak.",
+  nav: [
+    { label: "Szolgáltatás", href: "#services" },
+    { label: "Folyamat", href: "#process" },
+    { label: "Ajánlat", href: "#offer" },
+  ],
+  cta: { label: "Ajánlatot kérek", href: "#contact" },
+};
+
+const hero = {
+  eyebrow: "Landing page rendszer szolgáltatóknak",
+  title: "Letisztult oldalak, amiket könnyű eladni és újrahasználni.",
+  lead:
+    "Egy modern Astro alap, amelyből gyorsan készülhet fodrászat, coach, műhely, étterem vagy helyi szolgáltató bemutatkozó oldala.",
+  primaryCta: page.cta,
+  secondaryCta: { label: "Megnézem a felépítést", href: "#services" },
+  stats: [
+    { value: "7", label: "átírható szekció" },
+    { value: "0", label: "felesleges JS" },
+    { value: "1 nap", label: "gyors indulás" },
+  ],
+};
+
+const features = [
+  {
+    title: "Tiszta ajánlat",
+    text: "A hero, a bizonyíték és a CTA egy irányba mutat: a látogató pontosan értse, mit kap és mi a következő lépés.",
+  },
+  {
+    title: "Újrafelhasználható blokkok",
+    text: "A szekciók komponensekben vannak, így egy új ügyfélnél nem nulláról építesz, hanem tartalmat és hangulatot cserélsz.",
+  },
+  {
+    title: "Prémium, de visszafogott megjelenés",
+    text: "Nem sablonos marketingzaj, hanem sok levegő, erős tipográfia, jól olvasható tartalom és mobilon is stabil elrendezés.",
+  },
+];
+
+const steps = [
+  {
+    title: "Pozicionálás",
+    text: "Kiválasztjuk a célcsoportot, az ajánlatot és azt az egy fő akciót, amit az oldalnak támogatnia kell.",
+  },
+  {
+    title: "Tartalmi csere",
+    text: "A meglévő blokkokba bekerülnek az ügyfél szövegei, előnyei, referenciái és kapcsolatfelvételi adatai.",
+  },
+  {
+    title: "Finomhangolás",
+    text: "Színek, ritmus, térközök és CTA-k igazítása, majd build ellenőrzés, hogy átadható állapotban legyen.",
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<LandingLayout title={page.title} description={page.description}>
+  <div class="page-shell">
+    <LandingHeader brand={page.brand} nav={page.nav} cta={page.cta} />
+    <main>
+      <HeroSection {...hero} />
+      <FeatureGrid
+        eyebrow="Miért működik"
+        title="Olyan alap, amit nem csak megmutatni jó, hanem eladni is."
+        lead="A cél nem egy egyszeri látványoldal, hanem egy üzletileg használható sablonrendszer, ami több iparágra átírható."
+        items={features}
+      />
+      <ProcessSection
+        eyebrow="Munkamenet"
+        title="Gyorsan testreszabható, mégsem érződik tömegsablonnak."
+        lead="A folyamat úgy van kitalálva, hogy kis ügyfeleknek is megfizethető legyen, miközben az oldal igényes marad."
+        steps={steps}
+      />
+      <OfferSection
+        title="Induló landing csomag szolgáltatóknak"
+        lead="Egyoldalas, mobilbarát weboldal világos ajánlattal, kapcsolatfelvételi blokkal és keresőbarát alapokkal."
+        price="149 000 Ft-tól"
+        bullets={[
+          "Egyedi szöveg és színvilág",
+          "Reszponzív Astro kivitelezés",
+          "Alap SEO meta adatok",
+          "Átadás tiszta forráskóddal",
+        ]}
+        cta={page.cta}
+      />
+      <TestimonialSection
+        quote="Végre nem egy túldíszített sablont kaptam, hanem egy olyan oldalt, amit az ügyfeleim azonnal megértenek."
+        name="Minta Anna"
+        role="helyi szolgáltató"
+      />
+      <ContactSection
+        title="Készítsünk belőle egy eladható bemutatóoldalt."
+        lead="Írd meg, milyen célpiacra szeretnéd először használni: szépségipar, vendéglátás, tanácsadás, kézműves műhely vagy más szolgáltatás."
+        email="hello@example.com"
+      />
+    </main>
+  </div>
+</LandingLayout>

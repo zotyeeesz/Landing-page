@@ -1,0 +1,75 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+
+interface Item {
+  title: string;
+  text: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  items: Item[];
+}
+
+const { eyebrow, title, lead, items } = Astro.props;
+---
+
+<section class="section" id="services">
+  <div class="container">
+    <SectionHeader eyebrow={eyebrow} title={title} lead={lead} />
+    <div class="feature-grid">
+      {items.map((item, index) => (
+        <article class="feature card">
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .feature {
+    min-height: 250px;
+    padding: 24px;
+  }
+
+  .feature span {
+    color: var(--accent);
+    font-weight: 900;
+  }
+
+  .feature h3 {
+    margin: 56px 0 12px;
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  .feature p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .feature {
+      min-height: auto;
+    }
+
+    .feature h3 {
+      margin-top: 28px;
+    }
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+interface Props {
+  title: string;
+  lead: string;
+  price: string;
+  bullets: string[];
+  cta: { label: string; href: string };
+}
+
+const { title, lead, price, bullets, cta } = Astro.props;
+---
+
+<section class="section" id="offer">
+  <div class="container offer card">
+    <div>
+      <p class="eyebrow">Ajánlat</p>
+      <h2>{title}</h2>
+      <p>{lead}</p>
+    </div>
+    <aside>
+      <strong>{price}</strong>
+      <ul>
+        {bullets.map((bullet) => <li>{bullet}</li>)}
+      </ul>
+      <a class="button" href={cta.href}>{cta.label}</a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .offer {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 38px;
+    align-items: start;
+    padding: 34px;
+  }
+
+  h2 {
+    max-width: 640px;
+    margin: 0;
+    font-size: clamp(2rem, 4.6vw, 4.4rem);
+    line-height: 0.96;
+  }
+
+  p {
+    max-width: 600px;
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 1.08rem;
+  }
+
+  aside {
+    border-radius: var(--radius);
+    padding: 24px;
+    background: var(--ink);
+    color: white;
+  }
+
+  aside strong {
+    display: block;
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  ul {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  li::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--sun);
+  }
+
+  aside .button {
+    width: 100%;
+    background: white;
+    color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .offer {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+  }
+</style>

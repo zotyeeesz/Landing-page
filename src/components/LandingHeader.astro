@@ -1,0 +1,95 @@
+---
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  brand: string;
+  nav: NavItem[];
+  cta: NavItem;
+}
+
+const { brand, nav, cta } = Astro.props;
+---
+
+<header class="site-header">
+  <nav class="container nav" aria-label="Fő navigáció">
+    <a class="brand" href="#top" aria-label={`${brand} főoldal`}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      {brand}
+    </a>
+    <div class="nav-links">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </div>
+    <a class="button header-cta" href={cta.href}>{cta.label}</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid rgba(222, 216, 204, 0.8);
+    background: rgba(247, 246, 242, 0.9);
+    backdrop-filter: blur(16px);
+  }
+
+  .nav {
+    display: flex;
+    min-height: 72px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand,
+  .nav-links a {
+    text-decoration: none;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background:
+      linear-gradient(135deg, var(--accent) 0 52%, transparent 52%),
+      linear-gradient(315deg, var(--sun) 0 48%, var(--ink) 48%);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .nav-links a:hover {
+    color: var(--ink);
+  }
+
+  .header-cta {
+    min-height: 42px;
+    padding: 10px 15px;
+  }
+
+  @media (max-width: 820px) {
+    .nav {
+      min-height: 64px;
+    }
+
+    .nav-links {
+      display: none;
+    }
+  }
+</style>

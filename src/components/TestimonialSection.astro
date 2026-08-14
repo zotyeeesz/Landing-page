@@ -1,0 +1,49 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+  role: string;
+}
+
+const { quote, name, role } = Astro.props;
+---
+
+<section class="section-tight testimonial">
+  <div class="container quote-wrap">
+    <blockquote>
+      <p>"{quote}"</p>
+      <footer>
+        <strong>{name}</strong>
+        <span>{role}</span>
+      </footer>
+    </blockquote>
+  </div>
+</section>
+
+<style>
+  .testimonial {
+    background: var(--accent);
+    color: white;
+  }
+
+  blockquote {
+    margin: 0;
+  }
+
+  blockquote p {
+    max-width: 930px;
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 3.6rem);
+    line-height: 1.05;
+  }
+
+  footer {
+    display: grid;
+    gap: 4px;
+    margin-top: 26px;
+  }
+
+  footer span {
+    color: rgba(255, 255, 255, 0.72);
+  }
+</style>
